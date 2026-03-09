@@ -138,8 +138,8 @@ def history(ctx: Context,
         single_page = kwargs["single_page"]
         full_details = kwargs["full_details"]
 
-        exclusive_flags = [year, last_3_months, last_30_days]
-        if not all(not item for item in exclusive_flags) and sum(exclusive_flags) == 1:
+        exclusive_flags = [bool(year), last_3_months, last_30_days]
+        if sum(exclusive_flags) > 1:
             ctx.fail("Only one of --last-30-days, --last-3-months, or --year may be used at a time.")
 
         # Determine time filter
